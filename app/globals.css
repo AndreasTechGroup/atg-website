@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f6f7f8;
+  --color-panel: #fbfbfc;
+  --color-ink: #111111;
+  /* Darkened in a typography pass — the old values read as draft/wireframe.
+     ink-3 (#7b8087) also failed WCAG AA at 3.98:1 on white; it carries small
+     labels and captions, so that was a real legibility problem, not just a
+     mood one. Contrast on white: ink 18.9:1, ink-2 8.6:1, ink-3 5.1:1. */
+  --color-ink-2: #474c52;
+  --color-ink-3: #6a6f76;
+  --color-border: #e4e6ea;
+  --color-border-strong: #d4d7dc;
+  --color-accent: #2e5a87;
+  --color-accent-ink: #1f3f60;
+  --color-accent-soft: #eaf1f8;
+
+  /* Fixed "always dark" surface — deliberate contrast moments (closing CTA
+     band, dashboard mockup) that read as dark regardless of site theme,
+     the way a real dark-mode product screenshot would. Not swapped by
+     [data-theme] or prefers-color-scheme. */
+  --color-dark-bg: #111111;
+  --color-dark-panel: #1a1c1f;
+  --color-dark-ink: #f2f3f4;
+  --color-dark-ink-2: #aeb3b9;
+  --color-dark-border: #2a2d31;
+  --color-dark-border-strong: #383c41;
+  --color-dark-accent: #7aaad8;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #111111;
+  --color-bg-subtle: #17181a;
+  --color-panel: #1a1c1f;
+  --color-ink: #f2f3f4;
+  --color-ink-2: #aeb3b9;
+  --color-ink-3: #939aa1;
+  --color-border: #2a2d31;
+  --color-border-strong: #383c41;
+  --color-accent: #7aaad8;
+  --color-accent-ink: #a9cbec;
+  --color-accent-soft: #1b2733;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #111111;
+    --color-bg-subtle: #17181a;
+    --color-panel: #1a1c1f;
+    --color-ink: #f2f3f4;
+    --color-ink-2: #aeb3b9;
+    --color-ink-3: #939aa1;
+    --color-border: #2a2d31;
+    --color-border-strong: #383c41;
+    --color-accent: #7aaad8;
+    --color-accent-ink: #a9cbec;
+    --color-accent-soft: #1b2733;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-bg-subtle: var(--color-bg-subtle);
+  --color-panel: var(--color-panel);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-ink-3: var(--color-ink-3);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-accent: var(--color-accent);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-accent-soft: var(--color-accent-soft);
+  --color-dark-bg: var(--color-dark-bg);
+  --color-dark-panel: var(--color-dark-panel);
+  --color-dark-ink: var(--color-dark-ink);
+  --color-dark-ink-2: var(--color-dark-ink-2);
+  --color-dark-border: var(--color-dark-border);
+  --color-dark-border-strong: var(--color-dark-border-strong);
+  --color-dark-accent: var(--color-dark-accent);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans), -apple-system, "Segoe UI", Arial, sans-serif;
+  /* 450, not 400. Geist is a variable font, so this is a real weight rather
+     than a synthesized one. At 400 the running text read thin against the
+     semibold headings; 450 closes that gap without touching anything that
+     already declares its own weight. */
+  font-weight: 450;
+  /* Slightly above Tailwind's 1.5 default. Elements that set their own
+     (leading-relaxed = 1.625) still win; this only lifts the rest. */
+  line-height: 1.6;
+}
+
+/* Mono is used for eyebrows, labels, and data. It renders lighter than the
+   sans at the same nominal weight, so it gets a bit more.
+   :where() keeps this at zero specificity — an explicit weight utility
+   (font-semibold etc.) on the same element still wins, which a plain
+   `.font-mono` rule would silently override by source order. */
+:where(.font-mono) {
+  font-weight: 500;
+}
+
+/* Global keyboard focus ring. Previously only Button carried focus-visible,
+   so nav links, cards, and inline links lost the ring entirely. */
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
