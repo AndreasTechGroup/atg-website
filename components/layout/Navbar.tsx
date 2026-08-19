@@ -21,10 +21,10 @@ export function Navbar() {
       <Container className="flex h-20 items-center justify-between gap-6">
         <Link href="/" className="flex items-center" aria-label="Andreas Technology Group — Home">
           <span className="hidden sm:inline-block">
-            <Logo variant="horizontal" className="h-8 sm:h-9" />
+            <Logo variant="horizontal" className="h-9 sm:h-10" />
           </span>
           <span className="sm:hidden">
-            <Logo variant="mark" className="h-10" />
+            <Logo variant="mark" className="h-9" />
           </span>
         </Link>
 

@@ -40,7 +40,7 @@ export default async function OpengraphImage() {
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={markDataUri} width={132} height={132} alt="" />
+        <img src={markDataUri} width={88} height={100} alt="" />
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div

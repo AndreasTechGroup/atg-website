@@ -10,8 +10,8 @@ export function ContactInfoBlock({ compact = false }: { compact?: boolean }) {
     <a
       href={`mailto:${site.email}`}
       className={`${
-        compact ? "text-base" : "text-base sm:text-lg"
-      } text-ink hover:text-accent-ink transition-colors break-words`}
+        compact ? "text-sm whitespace-nowrap" : "text-base sm:text-lg break-words"
+      } text-ink hover:text-accent-ink transition-colors`}
     >
       {site.email}
     </a>
